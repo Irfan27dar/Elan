@@ -85,11 +85,18 @@ def loops():
             return render_frames(x[1], 5.0, W, H, x[2], x[3], x[4], x[5], x[6])
         encode([s, s], make, W, H, 5.0, 1.0, f"{OUT}/video/loop-{k}.mp4", 26)
 
+WORKVID = {"smoky": ("c", f"{PAST}/04/IMG_2569.mov", .3, .5, .45), "wing": ("c", f"{PAST}/05/IMG_2736.mov", .5, .5, .45)}
+def workvids():
+    W, H = 720, 900
+    for k, s in WORKVID.items():
+        encode([s, s], lambda x: clip_frames(x[1], x[2], 5.0, W, H, x[3], x[4]), W, H, 5.0, 1.0, f"{OUT}/video/work-{k}.mp4", 26)
+
 # ---------- stills ----------
 SPACE = [(4, "Reception"), (5, "The display wall"), (6, "Hair wash lounge"), (8, "Pedicure lounge"), (9, "The styling floor"),
          (11, "VIP suite"), (12, "VIP vanity"), (13, "Café bar"), (7, "Wash room")]
 WORK = [f"{PAST}/01/Facetune_05-01-2024-23-33-59.jpeg", f"{PAST}/03/IMG_2298.jpeg", f"{PAST}/02/IMG_2029.jpeg",
-        f"{PAST}/04/IMG_2628.jpeg", f"{PAST}/06/IMG_3216.jpeg", f"{PAST}/08/IMG_3674.jpeg"]
+        f"{PAST}/04/IMG_2628.jpeg", f"{PAST}/06/IMG_3216.jpeg", f"{PAST}/08/IMG_3674.jpeg",
+        f"{PAST}/05/IMG_2942.jpeg"]
 def stills():
     for i, (n, _) in enumerate(SPACE):
         im = Image.open(render(n)).convert("RGB")
@@ -112,3 +119,4 @@ if __name__ == "__main__":
     if w in ("stills", "all"): stills()
     if w in ("loops", "all"): loops()
     if w in ("hero", "all"): hero()
+    if w in ("work", "all"): workvids()
