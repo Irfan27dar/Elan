@@ -88,7 +88,7 @@ def loops():
 # ---------- stills ----------
 SPACE = [(4, "Reception"), (5, "The display wall"), (6, "Hair wash lounge"), (8, "Pedicure lounge"), (9, "The styling floor"),
          (11, "VIP suite"), (12, "VIP vanity"), (13, "Café bar"), (7, "Wash room")]
-WORK = [f"{PAST}/01/Facetune_05-01-2024-23-33-59.jpeg", f"{PAST}/01/IMG_4916.jpeg", f"{PAST}/02/IMG_2029.jpeg",
+WORK = [f"{PAST}/01/Facetune_05-01-2024-23-33-59.jpeg", f"{PAST}/03/IMG_2298.jpeg", f"{PAST}/02/IMG_2029.jpeg",
         f"{PAST}/04/IMG_2628.jpeg", f"{PAST}/06/IMG_3216.jpeg", f"{PAST}/08/IMG_3674.jpeg"]
 def stills():
     for i, (n, _) in enumerate(SPACE):
