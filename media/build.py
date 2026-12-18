@@ -91,6 +91,12 @@ def workvids():
     for k, s in WORKVID.items():
         encode([s, s], lambda x: clip_frames(x[1], x[2], 5.0, W, H, x[3], x[4]), W, H, 5.0, 1.0, f"{OUT}/video/work-{k}.mp4", 26)
 
+def story():
+    """Loop beside the founder quote. The founder does not want to appear on the site, so it shows braiding hands."""
+    W, H = 880, 1100; tmp = "/tmp/elan_story.mp4"
+    subprocess.run([FF, "-v", "error", "-y", "-i", f"{HR}/x_braidclose.mp4", "-t", "6.5", "-vf", "crop=1920:2400:240:340,eq=gamma=1.13:saturation=.95,colorbalance=rs=.025:bs=-.035:rm=.03:bm=-.04:rh=.01:bh=-.02", "-c:v", "libx264", "-crf", "12", "-an", tmp], check=True)
+    encode([0, 0], lambda _: clip_frames(tmp, .2, 8.0, W, H), W, H, 8.0, 1.2, f"{OUT}/video/story-braids.mp4", 27); os.remove(tmp)
+
 # ---------- stills ----------
 SPACE = [(4, "Reception"), (5, "The display wall"), (6, "Hair wash lounge"), (8, "Pedicure lounge"), (9, "The styling floor"),
          (11, "VIP suite"), (12, "VIP vanity"), (13, "Café bar"), (7, "Wash room")]
@@ -105,11 +111,6 @@ def stills():
     for i, f in enumerate(WORK):
         im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
         save(Image.fromarray(g8(crop_to(im, 4 / 5, .5, .3))), f"work-{i+1:02d}", 1200)
-    f = glob.glob(f"{EF}/Founder Reels/*/000A4597.JPG")[0]
-    im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
-    W, H = im.size; w = round(W * .62); x, y = round(W * .20), round(H * .475); im = im.crop((x, y, x + w, y + round(w * 1.25)))   # she does not want her face on the site
-    a = np.asarray(im, np.float32) / 255; a = 0.02 + a * 0.98; a[..., 0] *= 1.015; a[..., 2] *= 0.975      # light touch only: her skin stays natural
-    save(Image.fromarray((a.clip(0, 1) * 255).astype(np.uint8)), "founder-suit", 1600)
     for i, f in enumerate(sorted(glob.glob(f"{EF}/New Edits/Dress rental/High-res 2160x2700/*.jpg"))[:6]):
         save(Image.open(f).convert("RGB"), f"look-{i+1:02d}", 1000)
     for i, f in enumerate(sorted(glob.glob(f"{ROOT}/../content-planning/grids/elan/*.jpg"))):
@@ -119,6 +120,7 @@ def stills():
 if __name__ == "__main__":
     w = sys.argv[1] if len(sys.argv) > 1 else "all"
     if w in ("stills", "all"): stills()
+    if w in ("story", "all"): story()
     if w in ("loops", "all"): loops()
     if w in ("hero", "all"): hero()
     if w in ("work", "all"): workvids()
