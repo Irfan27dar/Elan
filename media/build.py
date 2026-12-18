@@ -105,13 +105,15 @@ def stills():
     for i, f in enumerate(WORK):
         im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
         save(Image.fromarray(g8(crop_to(im, 4 / 5, .5, .3))), f"work-{i+1:02d}", 1200)
-    f = glob.glob(f"{EF}/Founder Reels/*/000A4596.JPG")[0]
+    f = glob.glob(f"{EF}/Founder Reels/*/000A4597.JPG")[0]
     im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
+    W, H = im.size; w = round(W * .62); x, y = round(W * .20), round(H * .475); im = im.crop((x, y, x + w, y + round(w * 1.25)))   # she does not want her face on the site
     a = np.asarray(im, np.float32) / 255; a = 0.02 + a * 0.98; a[..., 0] *= 1.015; a[..., 2] *= 0.975      # light touch only: her skin stays natural
-    save(Image.fromarray((a.clip(0, 1) * 255).astype(np.uint8)), "founder", 1600)
+    save(Image.fromarray((a.clip(0, 1) * 255).astype(np.uint8)), "founder-suit", 1600)
     for i, f in enumerate(sorted(glob.glob(f"{EF}/New Edits/Dress rental/High-res 2160x2700/*.jpg"))[:6]):
         save(Image.open(f).convert("RGB"), f"look-{i+1:02d}", 1000)
     for i, f in enumerate(sorted(glob.glob(f"{ROOT}/../content-planning/grids/elan/*.jpg"))):
+        if i + 1 in (6, 19, 25): continue   # her face
         save(Image.open(f).convert("RGB"), f"ig-{i+1:02d}", 640)
     print("stills done")
 if __name__ == "__main__":

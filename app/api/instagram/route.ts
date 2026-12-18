@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 export const revalidate = 3600; // refresh the feed once an hour
-const FALLBACK = Array.from({ length: 8 }, (_, i) => ({
-  id: `f${i}`, src: `/media/img/ig-${String(i + 1).padStart(2, "0")}.webp`, href: "https://www.instagram.com/elanbynickelloh/", video: false,
+// The founder does not want her face on the site, so her portrait posts (06, 19, 25) stay out.
+const FALLBACK = [1, 2, 3, 4, 5, 13, 7, 8].map(i => ({
+  id: `f${i}`, src: `/media/img/ig-${String(i).padStart(2, "0")}.webp`, href: "https://www.instagram.com/elanbynickelloh/", video: false,
 }));
 export async function GET() {
   const token = process.env.INSTAGRAM_ACCESS_TOKEN;
