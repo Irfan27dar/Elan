@@ -10,7 +10,10 @@ export default function Hero() {
   const y = useTransform(p, [0, 1], [0, -40]);
   const textO = useTransform(p, [0, 0.35], [1, 0]);
   const textY = useTransform(p, [0, 0.35], [0, -80]);
-  const tag = useTransform(p, [0.45, 0.85], [0, 1]);
+  const tag = useTransform(p, [0.32, 0.6], [0, 1]);
+  const tagY = useTransform(p, [0.32, 0.6], [40, 0]);
+  const cue = useTransform(p, [0, 0.12], [1, 0]);
+  const shade = useTransform(p, [0.25, 0.6], [0, 1]);
   return (
     <section id="top" ref={ref} style={{ height: "210vh", position: "relative", background: "var(--cream)" }}>
       <div style={{ position: "sticky", top: 0, height: "100vh", perspective: 1400, overflow: "hidden" }}>
@@ -31,14 +34,23 @@ export default function Hero() {
                 style={{ marginTop: 34, fontSize: 10.5 }}>Luxury hair & beauty · Dubai</motion.p>
             </div>
           </motion.div>
-          <motion.div className="caps" initial={{ opacity: 0 }} animate={{ opacity: .75 }} transition={{ delay: 2.2 }}
-            style={{ position: "absolute", bottom: 30, left: 0, right: 0, textAlign: "center", color: "var(--cream)", fontSize: 9.5 }}>
-            Scroll
-            <span style={{ display: "block", width: 1, height: 36, margin: "12px auto 0", background: "currentColor", opacity: .6 }} />
+          <motion.div style={{ opacity: shade, position: "absolute", inset: 0, background: "rgba(30,28,23,.38)", pointerEvents: "none" }} />
+          <motion.div style={{ opacity: tag, y: tagY, position: "absolute", inset: 0, display: "grid", placeItems: "center", textAlign: "center",
+            color: "var(--cream)", padding: "0 8vw", pointerEvents: "none" }}>
+            <div>
+              <p className="caps" style={{ fontSize: 10, opacity: .85, marginBottom: 22 }}>Élan by Nickelloh</p>
+              <p className="serif" style={{ fontSize: "clamp(34px, 4.6vw, 76px)", fontStyle: "italic", lineHeight: 1.08,
+                textShadow: "0 2px 24px rgba(30,28,23,.35)" }}>Where elegance<br />meets extravagance.</p>
+            </div>
+          </motion.div>
+          <motion.div style={{ opacity: cue, position: "absolute", bottom: 28, left: 0, right: 0, display: "flex", justifyContent: "center", pointerEvents: "none" }}>
+            <motion.div className="caps" initial={{ opacity: 0 }} animate={{ opacity: .8 }} transition={{ delay: 2.2 }}
+              style={{ textAlign: "center", color: "var(--cream)", fontSize: 9.5 }}>
+              Scroll
+              <span style={{ display: "block", width: 1, height: 36, margin: "12px auto 0", background: "currentColor", opacity: .6 }} />
+            </motion.div>
           </motion.div>
         </motion.div>
-        <motion.p className="serif" style={{ opacity: tag, position: "absolute", left: 0, right: 0, bottom: "5vh", textAlign: "center",
-          fontSize: "clamp(22px, 2.6vw, 40px)", fontStyle: "italic", color: "var(--oak)" }}>Where elegance meets extravagance.</motion.p>
       </div>
     </section>
   );
