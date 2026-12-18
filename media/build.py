@@ -66,7 +66,7 @@ def encode(shots, make, W, H, d, ov, path, crf=23):
     Image.fromarray(poster).save(path.replace(".mp4", ".jpg"), quality=82); print(path, flush=True)
 
 HERO = [("r", 4, 1.0, 1.08, .5, .55, 0), ("c", f"{HR}/r_wavybrun.mp4", 1.0, .5, .35), ("r", 11, 1.07, 1.0, .5, .55, .02),
-        ("c", f"{HR}/x_braidclose.mp4", 3.0, .5, .45), ("r", 8, 1.0, 1.07, .5, .55, 0), ("c", f"{PAST}/02/IMG_1920.mov", 2.0, .5, .3),
+        ("c", f"{HR}/r_silky.mov", .4, .5, .42), ("r", 8, 1.0, 1.07, .5, .55, 0), ("c", f"{PAST}/02/IMG_1920.mov", 2.0, .5, .3),
         ("r", 13, 1.07, 1.0, .5, .55, -.02), ("c", f"{HR}/r_curlbright.mov", 2.0, .5, .5)]
 def hero():
     for tag, W, H in (("desktop", 1920, 1080), ("mobile", 1080, 1920)):
@@ -92,10 +92,19 @@ def workvids():
         encode([s, s], lambda x: clip_frames(x[1], x[2], 5.0, W, H, x[3], x[4]), W, H, 5.0, 1.0, f"{OUT}/video/work-{k}.mp4", 26)
 
 def story():
-    """Loop beside the founder quote. The founder does not want to appear on the site, so it shows braiding hands."""
-    W, H = 880, 1100; tmp = "/tmp/elan_story.mp4"
-    subprocess.run([FF, "-v", "error", "-y", "-i", f"{HR}/x_braidclose.mp4", "-t", "6.5", "-vf", "crop=1920:2400:240:340,eq=gamma=1.13:saturation=.95,colorbalance=rs=.025:bs=-.035:rm=.03:bm=-.04:rh=.01:bh=-.02", "-c:v", "libx264", "-crf", "12", "-an", tmp], check=True)
-    encode([0, 0], lambda _: clip_frames(tmp, .2, 8.0, W, H), W, H, 8.0, 1.2, f"{OUT}/video/story-braids.mp4", 27); os.remove(tmp)
+    """Loop beside the founder quote: slow push through the VIP room. The founder does not want to appear on the site."""
+    W, H = 1080, 1350; tmp = "/tmp/elan_story.mp4"
+    subprocess.run([FF, "-v", "error", "-y", "-i", f"{EF}/salon shot.mp4", "-vf", "crop=1080:1350:0:480,setpts=2.3*PTS,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1",
+                    "-c:v", "libx264", "-crf", "12", "-an", tmp], check=True)
+    f = clip_frames(tmp, 0, 9.2, W, H, slow=1); N = 16 * FPS; out = f"{OUT}/video/story-room.mp4"
+    enc = subprocess.Popen([FF, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264",
+        "-preset", "slow", "-crf", "25", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", out], stdin=subprocess.PIPE)
+    for i in range(N):                                                        # glide in, ease, glide back: no seam, no ghosting
+        p = (1 - np.cos(2 * np.pi * i / N)) / 2 * (len(f) - 1); k = int(p); w = p - k
+        x = f[k] * (1 - w) + f[min(k + 1, len(f) - 1)] * w; x = (grade(x / 255) * 255).round().astype(np.uint8)
+        if i == 0: Image.fromarray(x).save(out.replace(".mp4", ".jpg"), quality=82)
+        enc.stdin.write(x.tobytes())
+    enc.stdin.close(); enc.wait(); os.remove(tmp)
 
 # ---------- stills ----------
 SPACE = [(4, "Reception"), (5, "The display wall"), (6, "Hair wash lounge"), (8, "Pedicure lounge"), (9, "The styling floor"),

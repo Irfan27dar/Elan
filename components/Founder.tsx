@@ -10,8 +10,8 @@ export default function Founder() {
     <section id="founder" ref={ref} style={{ padding: "18vh 0", background: "var(--bone)" }}>
       <div className="wrap fd" style={{ display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: "7vw", alignItems: "center" }}>
         <motion.div style={{ clipPath: clip, overflow: "hidden", aspectRatio: "4/5" }}>
-          <motion.video src="/media/video/story-braids.mp4" poster="/media/video/story-braids.jpg" autoPlay muted loop playsInline preload="metadata"
-            aria-label="Hands braiding textured hair" style={{ y, scale: 1.09, width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+          <motion.video src="/media/video/story-room.mp4" poster="/media/video/story-room.jpg" autoPlay muted loop playsInline preload="metadata"
+            aria-label="The VIP room at Élan" style={{ y, scale: 1.09, width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
         </motion.div>
         <Reveal>
           <img src="/brand/monogram-oak.png" alt="" style={{ width: 54, opacity: .85, marginBottom: 40 }} />
