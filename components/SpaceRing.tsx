@@ -19,17 +19,25 @@ function Panel({ url, i }: { url: string; i: number }) {
     </group>
   );
 }
+// Keep the front photo inside a safe box: under the nav + label, above the room name.
+const FIT_H = 0.5, FIT_W = 0.62, CENTER = 0.03, FOV = 36;
 function Rig({ prog }: { prog: { current: number } }) {
-  const g = useRef<THREE.Group>(null!); const { pointer, camera, size } = useThree(); const cur = useRef(0);
+  const g = useRef<THREE.Group>(null!); const { pointer, camera, size, scene } = useThree(); const cur = useRef(0);
   useFrame((_, dt) => {
     const target = prog.current * (N - 1) * STEP;
     cur.current += (target - cur.current) * Math.min(1, dt * 4.5);
     g.current.rotation.y = cur.current;
     g.current.rotation.x += ((-pointer.y * 0.06) - g.current.rotation.x) * Math.min(1, dt * 2);
-    const narrow = size.width < size.height; camera.position.x += ((pointer.x * 0.5) - camera.position.x) * Math.min(1, dt * 2);
-    (camera as THREE.PerspectiveCamera).fov = narrow ? 64 : 36; camera.updateProjectionMatrix();
+    const t = Math.tan(THREE.MathUtils.degToRad(FOV / 2)), aspect = size.width / size.height;
+    const d = Math.max(H / (2 * FIT_H * t), W / (2 * FIT_W * t * aspect));
+    const cam = camera as THREE.PerspectiveCamera;
+    cam.fov = FOV; cam.position.z = R + d; cam.position.y = 0;
+    cam.position.x += ((pointer.x * 0.5) - cam.position.x) * Math.min(1, dt * 2);
+    cam.updateProjectionMatrix();
+    g.current.position.y = CENTER * 2 * d * t;
+    if (scene.fog instanceof THREE.Fog) { scene.fog.near = d + 3.4; scene.fog.far = d + 2 * R + 1; }
   });
-  return <group ref={g} position={[0, 0.45, 0]}>{SPACE.map((s, i) => <Panel key={i} i={i} url={`/media/img/${s[1]}.webp`} />)}</group>;
+  return <group ref={g}>{SPACE.map((s, i) => <Panel key={i} i={i} url={`/media/img/${s[1]}.webp`} />)}</group>;
 }
 export default function SpaceRing({ prog }: { prog: { current: number } }) {
   return (
