@@ -18,7 +18,7 @@ export default function Instagram() {
           {posts.map((p, i) => (
             <motion.a key={p.id} href={p.href} target="_blank" rel="noreferrer" initial={{ opacity: 0, y: 40, rotateX: 18 }}
               whileInView={{ opacity: 1, y: 0, rotateX: 0 }} viewport={{ once: true }} transition={{ duration: 1, delay: (i % 4) * .08 }}
-              style={{ position: "relative", aspectRatio: "4/5", overflow: "hidden", display: "block", perspective: 800 }} className="ig-item">
+              style={{ position: "relative", aspectRatio: "4/5", overflow: "hidden", display: "block", perspective: 800 }} className="ig-item" data-cursor="View">
               <img src={p.src} alt="Élan on Instagram" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 1.2s cubic-bezier(.2,.7,.1,1)" }} />
               {p.video && <span className="caps" style={{ position: "absolute", top: 12, right: 12, color: "var(--cream)", fontSize: 9 }}>Reel</span>}
             </motion.a>))}

@@ -1,4 +1,5 @@
 import Smooth from "@/components/Smooth";
+import Cursor from "@/components/Cursor";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Ticker from "@/components/Ticker";
@@ -28,6 +29,7 @@ export default function Home() {
         <Instagram />
       </main>
       <Footer />
+      <Cursor />
     </Smooth>
   );
 }

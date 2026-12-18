@@ -31,7 +31,7 @@ export default function Work() {
                 : <img src={`/media/img/${it.img}.webp`} alt="Élan makeup look" loading="lazy"
                     style={{ width: "100%", aspectRatio: "4/5", objectFit: "cover", marginTop: i % 2 ? "6vh" : 0 }} />}
             </motion.figure>))}
-          <a href={IG} target="_blank" rel="noreferrer" className="work-more" style={{ ...card, aspectRatio: "4/5", marginTop: ITEMS.length % 2 ? "6vh" : 0,
+          <a href={IG} target="_blank" rel="noreferrer" className="work-more" data-cursor="View" style={{ ...card, aspectRatio: "4/5", marginTop: ITEMS.length % 2 ? "6vh" : 0,
             border: "1px solid rgba(242,238,230,.28)", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center",
             textAlign: "center", gap: 22, position: "relative", overflow: "hidden" }}>
             <img src="/media/img/work-more.webp" alt="" aria-hidden style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: .3 }} />
