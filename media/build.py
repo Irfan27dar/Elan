@@ -120,3 +120,4 @@ if __name__ == "__main__":
     if w in ("loops", "all"): loops()
     if w in ("hero", "all"): hero()
     if w in ("work", "all"): workvids()
+# See-more card background: glitter eye close-up, frame at 1.8 s of Past data/06/IMG_2976.mov, crop 4:5 at cy .75 -> img/work-more.webp

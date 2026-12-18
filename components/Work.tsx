@@ -34,7 +34,7 @@ export default function Work() {
           <a href={IG} target="_blank" rel="noreferrer" className="work-more" style={{ ...card, aspectRatio: "4/5", marginTop: ITEMS.length % 2 ? "6vh" : 0,
             border: "1px solid rgba(242,238,230,.28)", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center",
             textAlign: "center", gap: 22, position: "relative", overflow: "hidden" }}>
-            <img src="/media/img/work-01.webp" alt="" aria-hidden style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: .18, filter: "grayscale(.4)" }} />
+            <img src="/media/img/work-more.webp" alt="" aria-hidden style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: .3 }} />
             <p className="caps" style={{ position: "relative", fontSize: 10, color: "var(--greige)" }}>More looks on Instagram</p>
             <p className="serif" style={{ position: "relative", fontSize: "clamp(34px, 3.4vw, 54px)", lineHeight: 1.05 }}>See <em>more</em><br />of our work</p>
             <span className="work-arrow" style={{ position: "relative", width: 58, height: 58, borderRadius: "50%", border: "1px solid var(--cream)",
