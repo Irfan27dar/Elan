@@ -7,7 +7,7 @@ const body = Inter({ subsets: ["latin"], weight: ["300", "400"], variable: "--f-
 export const metadata: Metadata = {
   title: "Élan by Nickelloh | Luxury Hair & Beauty Salon in Dubai",
   description: "Luxury hair and beauty salon in Dubai. Textured hair specialists, makeup, nails, lashes and brows, and the Élan rental Look Book, all under one roof.",
-  icons: { icon: "/brand/monogram-oak.png" },
+  icons: { icon: { url: "/brand/favicon-gold.png", type: "image/png", sizes: "96x96" }, apple: "/brand/apple-icon-gold.png" },
   openGraph: { images: ["/media/img/space-wide-01.webp"] },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
