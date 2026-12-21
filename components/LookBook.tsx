@@ -19,7 +19,7 @@ export default function LookBook() {
   const ref = useRef(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   return (
-    <section id="lookbook" ref={ref} style={{ height: `${N * 70 + 60}vh`, position: "relative" }}>
+    <section id="lookbook" ref={ref} style={{ height: `${N * 45 + 60}vh`, position: "relative" }}>
       <div style={{ position: "sticky", top: 0, height: "100vh", display: "grid", gridTemplateColumns: "1fr 1fr", alignItems: "center" }} className="lb">
         <div className="wrap" style={{ paddingLeft: "6vw" }}>
           <p className="caps" style={{ color: "var(--sand)", marginBottom: 24 }}>The Look Book</p>

@@ -15,7 +15,7 @@ export default function Visit() {
         <p className="caps" style={{ marginBottom: 26, opacity: .85 }}>Visit Élan</p>
         <h2 className="serif" style={{ fontSize: "clamp(48px, 7.5vw, 128px)" }}>Make time<br /><em>for you.</em></h2>
         <div className="caps" style={{ display: "flex", gap: "5vw", justifyContent: "center", flexWrap: "wrap", marginTop: 54, fontSize: 10, lineHeight: 2.2, opacity: .9 }}>
-          <p>Churchill Towers, Shop 2<br />Dubai, UAE</p>
+          <p>Churchill Towers<br />Business Bay, Dubai</p>
           <p>Mon – Fri · 9am – 7pm<br />Sat – Sun · 10am – 5pm</p>
           <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a><br /><a href="https://www.instagram.com/elanbynickelloh/" target="_blank">@elanbynickelloh</a></p>
         </div>

@@ -4,9 +4,7 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Ticker from "@/components/Ticker";
 import Statement from "@/components/Statement";
-import Space from "@/components/Space";
 import Services from "@/components/Services";
-import Work from "@/components/Work";
 import LookBook from "@/components/LookBook";
 import Founder from "@/components/Founder";
 import Visit from "@/components/Visit";
@@ -20,9 +18,7 @@ export default function Home() {
         <Hero />
         <Ticker />
         <Statement />
-        <Space />
         <Services />
-        <Work />
         <LookBook />
         <Founder />
         <Visit />

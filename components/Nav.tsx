@@ -1,14 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
-const LINKS = [["The Space", "#space"], ["Services", "#services"], ["The Work", "#work"], ["Look Book", "#lookbook"], ["Founder", "#founder"], ["Visit", "#visit"]];
-export default function Nav() {
-  const [solid, setSolid] = useState(false); const [open, setOpen] = useState(false);
-  useEffect(() => { const f = () => setSolid(scrollY > innerHeight * 0.85); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
+import { navLinks } from "./links";
+export default function Nav({ home = true }: { home?: boolean }) {
+  const LINKS = navLinks(home);
+  const [solid, setSolid] = useState(!home); const [open, setOpen] = useState(false);
+  useEffect(() => { const f = () => setSolid(!home || scrollY > innerHeight * 0.85); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, [home]);
   return (
     <header style={{ position: "fixed", inset: "0 0 auto 0", zIndex: 50, color: "var(--cream)", transition: "background .6s, backdrop-filter .6s",
       background: solid || open ? "rgba(45,43,35,.92)" : "linear-gradient(rgba(30,28,23,.35),transparent)", backdropFilter: solid ? "blur(10px)" : "none" }}>
       <div className="wrap" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: 78 }}>
-        <a href="#top" aria-label="Élan by Nickelloh"><img src="/brand/wordmark-cream.png" alt="Élan" style={{ height: 22, width: "auto" }} /></a>
+        <a href={home ? "#top" : "/"} aria-label="Élan by Nickelloh"><img src="/brand/wordmark-cream.png" alt="Élan" style={{ height: 22, width: "auto" }} /></a>
         <nav className="caps nav-links" style={{ display: "flex", gap: 34, fontSize: 10.5 }}>
           {LINKS.map(([t, h]) => <a key={h} href={h} style={{ opacity: .85 }}>{t}</a>)}
         </nav>
