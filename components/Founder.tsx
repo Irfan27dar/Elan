@@ -1,14 +1,16 @@
 import Reveal from "./Reveal";
-// Client (21 Dec 2026): just a headshot and a short summary. Waiting on the founder's chosen photo:
-// drop it at public/media/img/founder-headshot.webp and set HEADSHOT below.
-const HEADSHOT: string | null = null;
+// Client (21 Dec 2026): just a headshot and a short summary.
+// 23 Dec: her earlier portrait is back in the slot. To swap in another photo, add it under public/media/img and point HEADSHOT at it.
+const HEADSHOT: string | null = "/media/img/founder.webp";
 export default function Founder() {
   return (
     <section id="founder" style={{ padding: "16vh 0", background: "var(--bone)" }}>
       <div className="wrap fd" style={{ display: "grid", gridTemplateColumns: "minmax(0, 420px) minmax(0, 560px)", gap: "7vw", alignItems: "center", justifyContent: "center" }}>
         <Reveal>
           {HEADSHOT
-            ? <img src={HEADSHOT} alt="Nickelloh, founder of Élan" style={{ width: "100%", aspectRatio: "4/5", objectFit: "cover" }} />
+            ? <div style={{ width: "100%", aspectRatio: "4/5", overflow: "hidden" }}>
+                {/* full-length portrait: zoom toward her so it reads as a headshot */}
+                <img src={HEADSHOT} alt="Nickelloh, founder of Élan" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 30%", display: "block", transform: "scale(1.55)", transformOrigin: "56% 52%" }} /></div>
             : <div aria-hidden style={{ width: "100%", aspectRatio: "4/5", background: "var(--greige)", display: "grid", placeItems: "center" }}>
                 <img src="/brand/monogram-oak.png" alt="" style={{ width: "32%", opacity: .35 }} /></div>}
         </Reveal>

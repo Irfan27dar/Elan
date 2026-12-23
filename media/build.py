@@ -92,7 +92,8 @@ def workvids():
         encode([s, s], lambda x: clip_frames(x[1], x[2], 5.0, W, H, x[3], x[4]), W, H, 5.0, 1.0, f"{OUT}/video/work-{k}.mp4", 26)
 
 def story():
-    """Loop beside the founder quote: slow push through the VIP room. The founder does not want to appear on the site."""
+    """VIP room loop that stood in beside the founder quote while her photo was off the site (18 Dec).
+    Unused: Founder.tsx became a headshot + summary on 21 Dec and shows img/founder.webp again since 23 Dec (Founder Reels 000A4596.JPG, light grade, 1600 wide)."""
     W, H = 1080, 1350; tmp = "/tmp/elan_story.mp4"
     subprocess.run([FF, "-v", "error", "-y", "-i", f"{EF}/salon shot.mp4", "-vf", "crop=1080:1350:0:480,setpts=2.3*PTS,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1",
                     "-c:v", "libx264", "-crf", "12", "-an", tmp], check=True)
