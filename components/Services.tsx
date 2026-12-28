@@ -32,7 +32,16 @@ export default function Services() {
         <div className="svc-grid" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 16 }}>
           {SERVICES.map((s, i) => <Card key={s.v} s={s} i={i} />)}
         </div>
+        <Reveal style={{ marginTop: 110, marginBottom: 30 }}>
+          <p className="caps" style={{ color: "var(--sand)" }}>The finished look</p>
+        </Reveal>
       </div>
+      <Reveal y={50} className="ig-row mk-row">
+        {[1, 2, 3, 4, 5, 6].map(n => (
+          <div key={n} className="ig-item mk-item">
+            <img src={`/media/img/makeup-0${n}.webp`} alt="Makeup by Élan" loading="lazy" draggable={false} />
+          </div>))}
+      </Reveal>
     </section>
   );
 }
