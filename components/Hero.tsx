@@ -4,10 +4,6 @@ import { motion, useScroll, useTransform } from "framer-motion";
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const scale = useTransform(p, [0, 1], [1, 0.78]);
-  const rotX = useTransform(p, [0, 1], [0, 14]);
-  const radius = useTransform(p, [0, 0.6], [0, 28]);
-  const y = useTransform(p, [0, 1], [0, -40]);
   const textO = useTransform(p, [0, 0.35], [1, 0]);
   const textY = useTransform(p, [0, 0.35], [0, -80]);
   const tag = useTransform(p, [0.32, 0.6], [0, 1]);
@@ -16,9 +12,8 @@ export default function Hero() {
   const shade = useTransform(p, [0.25, 0.6], [0, 1]);
   return (
     <section id="top" ref={ref} style={{ height: "170vh", position: "relative", background: "var(--cream)" }}>
-      <div style={{ position: "sticky", top: 0, height: "100vh", perspective: 1400, overflow: "hidden" }}>
-        <motion.div style={{ position: "absolute", inset: 0, scale, rotateX: rotX, y, borderRadius: radius, overflow: "hidden",
-          transformOrigin: "50% 100%", boxShadow: "0 60px 120px -40px rgba(45,43,35,.45)" }}>
+      <div style={{ position: "sticky", top: 0, height: "100vh", overflow: "hidden" }}>
+        <motion.div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
           <video autoPlay muted loop playsInline preload="auto" poster="/media/video/hero-desktop.jpg"
             style={{ width: "100%", height: "100%", objectFit: "cover" }}>
             <source src="/media/video/hero-mobile.mp4" type="video/mp4" media="(max-aspect-ratio: 4/5)" />
