@@ -17,7 +17,7 @@ export default function Visit() {
         <div className="caps" style={{ display: "flex", gap: "5vw", justifyContent: "center", flexWrap: "wrap", marginTop: 54, fontSize: 10, lineHeight: 2.2, opacity: .9 }}>
           <p>Churchill Towers<br />Business Bay, Dubai</p>
           <p>Mon – Fri · 9am – 7pm<br />Sat – Sun · 10am – 5pm</p>
-          <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a><br /><a href="https://www.instagram.com/elanbynickelloh/" target="_blank">@elanbynickelloh</a></p>
+          <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
         </div>
         <a href={`mailto:${EMAIL}?subject=Booking%20enquiry`} className="btn light caps" style={{ marginTop: 50, fontSize: 10.5 }}>Book your visit</a>
       </div>
