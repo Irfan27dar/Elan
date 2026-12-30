@@ -14,7 +14,7 @@ export default function Nav({ home = true }: { home?: boolean }) {
           {LINKS.map(([t, h]) => <a key={h} href={h} style={{ opacity: .85 }}>{t}</a>)}
         </nav>
         <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
-          <a href="#visit" className="btn light caps" style={{ padding: "11px 22px", fontSize: 10 }}>Book now</a>
+          <a href="#visit" className="btn light caps nav-book" style={{ padding: "11px 22px", fontSize: 10 }}>Book now</a>
           <button className="burger" aria-label="Menu" onClick={() => setOpen(!open)} style={{ display: "none", background: "none", border: 0, color: "inherit", width: 32, height: 20, position: "relative" }}>
             <span style={{ position: "absolute", left: 0, right: 0, top: 5, height: 1, background: "currentColor" }} />
             <span style={{ position: "absolute", left: 8, right: 0, top: 13, height: 1, background: "currentColor" }} />

@@ -7,7 +7,7 @@ export default function Statement() {
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y1 = useTransform(p, [0, 1], [120, -120]); const y2 = useTransform(p, [0, 1], [40, -220]);
   return (
-    <section ref={ref} style={{ position: "relative", padding: "22vh 0 18vh", overflow: "hidden" }}>
+    <section ref={ref} className="st-sec" style={{ position: "relative", padding: "22vh 0 18vh", overflow: "hidden" }}>
       <div className="wrap st-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr 1fr", alignItems: "center", gap: "4vw" }}>
         <motion.img src="/media/img/space-03.webp" alt="" style={{ y: y1, aspectRatio: "4/5", objectFit: "cover", width: "100%" }} className="st-side" />
         <Reveal>

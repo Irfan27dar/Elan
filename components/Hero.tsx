@@ -11,7 +11,7 @@ export default function Hero() {
   const cue = useTransform(p, [0, 0.12], [1, 0]);
   const shade = useTransform(p, [0.25, 0.6], [0, 1]);
   return (
-    <section id="top" ref={ref} style={{ height: "170vh", position: "relative", background: "var(--cream)" }}>
+    <section id="top" ref={ref} className="hero-sec" style={{ height: "170vh", position: "relative", background: "var(--cream)" }}>
       <div style={{ position: "sticky", top: 0, height: "100vh", overflow: "hidden" }}>
         <motion.div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
           <video autoPlay muted loop playsInline preload="auto" poster="/media/video/hero-desktop.jpg"
