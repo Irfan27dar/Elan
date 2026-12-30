@@ -15,14 +15,13 @@ export default function LookBook() {
             <a href="#visit" className="btn caps" style={{ fontSize: 10, marginTop: 28, display: "inline-block" }}>Reserve a fitting</a>
           </div>
         </Reveal>
-        <Reveal y={50} className="lb-grid">
-          {Array.from({ length: N }, (_, i) => (
-            <div key={i} style={{ aspectRatio: "4/5", overflow: "hidden" }}>
-              <img src={`/media/img/look-0${i + 1}.webp`} alt="Élan Look Book" loading="lazy" className="lb-img"
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-            </div>))}
-        </Reveal>
       </div>
+      <Reveal y={50} className="ig-row mk-row">
+        {Array.from({ length: N }, (_, i) => (
+          <div key={i} className="ig-item mk-item">
+            <img src={`/media/img/look-0${i + 1}.webp`} alt="Élan Look Book" loading="lazy" draggable={false} />
+          </div>))}
+      </Reveal>
     </section>
   );
 }
